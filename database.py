@@ -111,13 +111,43 @@ def insert_stock(values):
     insert_stock(stock1)
     insert_stock(stock2)
 
+    
 
-def sales_per_product():
-    cur.execute(""" Select date(sales _created _at) as date sum(sales.quantitity * products.selling_price) as total_sales from sales join products on products.id=sales.pid group by date
+cur.execute ("select date (sales.created_at) as date,sum(sales.quantity * products.selling_price) as total_sales from sales  join  products on products.id=sales.pid group by date");
+sales_data=cur.fetchall()
+print(sales_data)
+
+def sales_per_day():
+    cur.execute(''' select date(sales.created _at) as date,sum(sales.quantity * products.selling_price) as total_sales from sales join products on product.id=sales.pid group by date;
                 
-""" )
+''')
     daily_sales=cur.fetchall()
     return daily_sales
+
+
+cur.execute("select date(sales.created_at) as date, sum(sales. quantity * products.selling_price-buying_price) as total_sales  from sales join products on products.id=sales.pid group by date;")
+conn.commit()
+def  profit_per_day():
+    cur.execute('''select date(sales.created_at) as date,sum(sales.quantity * products.selling_price-buying_price) as total_sales from sales join products on products.id=sales.pid group by date;
+                
+''') 
+    daily_profit=cur.fetchall()
+    return daily_profit
+
+profit=profit_per_day()
+print(profit)
+
+cur.execute(''' select products.name as p_name,sum(sales.quantity * products.selling_price) as total_sales from products join sales on sales.pid =products.id group by p_name;
+            
+''')
+
+def sales_per_product():
+    cur.execute(""" Select products.name as p_name, sum(sales.quantitity * products.selling_price) as total_sales from products join sales on sales.pid=products.id group by p_name;
+                
+                
+""" )
+    products_sales=cur.fetchall()
+    return products_sales
 
 
 
