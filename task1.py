@@ -3,12 +3,13 @@
 
 
 
-class Bankaccount:
-    def __init__(self,Account_number,Owner_name,Balance,Date_opened):
-     self.Account_number=Account_number
-     self.owner_name=Owner_name
-     self.balance=Balance
-     self.Date_opened=Date_opened
+
+class Bank_Account:
+    def __init__(self,account_number,owner_name,balance,date_opened):
+     self.account_number=account_number
+     self.owner_name=owner_name
+     self.balance=balance
+     self.date_opened=date_opened
 
 
     def deposit(self,amount):
