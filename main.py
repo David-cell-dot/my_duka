@@ -1,27 +1,50 @@
-from flask import Flask
+from flask import Flask,render_template
+
 app=Flask(__name__)
 
 
-@app.route('/')#-->decorator function
-def home():#--> view function
-    return "Hello world,this is home" # data to be returned
 
-# product route
-@app.route("/products")
+#index route
+@app.route('/')
+def home():
+    return render_template("index.html")
+
+#products
+@app.route('/products')
 def products():
-    return "products section"
+    return render_template("products.html")
+
 
 #sales route
 @app.route('/sales')
 def sales():
-    return "sales section"
+    return render_template("sales.html")
 
-#stock route
+
+#Stock route
 @app.route('/stock')
 def stock():
-    return[1,2,3,4,5]
+    return render_template("stock.html")
 
+#dashboard route
+@app.route('/dashboard')
+def dashboard():
+    return render_template("dashboard.html")
 
+#register route
+@app.route('/register')
+def register():
+    return render_template("register.html")
+
+#login route
+@app.route('/login')
+def login():
+    return render_template("login.html")
 
 #run your application
+
 app.run()
+
+
+
+
