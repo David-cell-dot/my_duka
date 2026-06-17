@@ -6,7 +6,7 @@ from flask_bcrypt import Bcrypt
 app=Flask(__name__)
 
 #bcrypt instance with flask app
-Bcrypt = Bcrypt(app)
+bcrypt = Bcrypt(app)
 
 app.secret_key="3422wafuladavid1987@gmail"
 
@@ -46,8 +46,8 @@ def sales():
     products=get_products()
     return render_template("sales.html",sales_data=sales_data,products=products)
 #add sales
-@app.route('/add_sales',methods=['GET','POST'])
-def add_sales():
+@app.route('/make_sales',methods=['GET','POST'])
+def make_sales():
     if request.method=='POST':
         product_id= request.form['pid']
         quantity=request.form['qty']
@@ -58,8 +58,12 @@ def add_sales():
         available_stock=check_available_stock(product_id)
         if available_stock < float(quantity):
          flash("insufficient stock,add more",'danger')
-       
+         return redirect(url_for('sales'))
+        
+    insert_sales(new_sales)
+    flash("sales added successfuly","success")
     return redirect(url_for('sales'))
+
 
 
 
@@ -110,8 +114,23 @@ def register():
     return render_template("register.html")
 
 #login route
-@app.route('/login')
+@app.route('/login',methods=['GET','POST'])
 def login():
+    if request.method=='POST':
+        email=request.form['email']
+        password=request.form['password']
+        user=check_user_exists(email)
+        if user:
+            if bcrypt.check_password_hash(user[4],password):
+                flash("login successful","success")
+                return redirect(url_for('dashboard'))
+            else:
+                flash("invalid email or password",'danger')
+        else:
+            flash("invalid email or password","danger")
+    return redirect(url_for("login"))
+        
+    
     return render_template("login.html")
 
 #run your application
