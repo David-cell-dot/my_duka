@@ -1,1 +1,76 @@
 {% extends 'base.html' %}
+{% block title %} Home {% endblock %}
+{% block content %}
+
+
+
+
+
+<form action="/add_sales" method="post">
+    <select class="form-select" aria-label="Default select example" name="pid">
+        <option selected>select a product</option>
+        {% for products in products %}
+        <option value="{{products[0]}}">{{products[1]}}</option>
+        {% endfor %}
+
+    </select>
+
+    </div>
+    <div class="mb-3">
+        <label for="exampleInputPassword1" class="form-label">quantity</label>
+        <input type="number" name="quantity" class="form-control" id="exampleInputPassword1">
+    </div>
+
+
+</form>
+<div>
+
+    <!-- Button trigger modal -->
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+        making_sales
+    </button>
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">add_sales</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    ... <div>
+                        <form action="/add_sales" method="post">
+                            <div>
+                                <select class="form-select" aria-label="Default select example" name="pid">
+                                    <option selected>select a product</option>
+                                    {% for products in products %}
+                                    <option value="{{products[0]}}">{{products[1]}}</option>
+                                    {% endfor %}
+                                </select>
+
+                            </div>
+                            <div class="mb-3">
+                                <label for="exampleInputPassword1" class="form-label">Quantity</label>
+                                <input type="number" name="quantity" class="form-control" id="exampleInputPassword1">
+                            </div>
+
+
+                        </form>
+                        <div>
+
+
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-primary">add_sales</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+            {% endblock %}

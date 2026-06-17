@@ -1,1 +1,56 @@
 {% extends 'base.html' %}
+{% block title %} Home {% endblock %}
+
+
+{% block content %}
+<div>
+
+
+  <p>this is home page</p>
+</div>
+ <!-- Button trigger modal -->
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+    adding_stock
+  </button>
+
+  <!-- Modal -->
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">add_stock</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          ...<div>
+            form action="/add_stock" method="post">
+            <div>
+              <select class="form-select" aria-label="Default select example" name="pid">
+                <option selected>select a product</option>
+                {% for products in products %}
+                <option value="{{products[0]}}">{{products[1]}}</option>
+                {% endfor %}
+              </select>
+              <div class="mb-3">
+                <label for="exampleInputPassword1" class="form-label">stock_quantity</label>
+                <input type="number" name="S_qty" class="form-control" id="exampleInputPassword1">
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary">add stock </button>
+              </div>
+              </form>
+            </div>
+
+
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-primary">add stock</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    {% endblock %}

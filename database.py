@@ -31,6 +31,7 @@ insert_products(product1)
 insert_products(product2)
 
 
+
 def insert_products4(values):
     cur.execute(f"insert into products(name,buying_price,selling_price)values{values}")
     conn.commit()
@@ -150,9 +151,22 @@ def sales_per_product():
     return products_sales
 
 
+def check_available_stock(pid):
+    cur.execute("select sum(stock_quantity)from stock where pid=%s" (pid,))
+    total_stock=cur.fetchone()[0] or 0
+    
+    cur.execute("select sum(sales.quantity)from sales where pid=%s,(pid,)")
+    total_sold=cur.fetchone()[0] or 0
+
+    return total_stock-total_sold
 
 
 
+def check_user_exists(email):
+    cur.execute("select *from user where email=%s",(email,))
+    user=cur.fetchone()
+    return user
 
-
-
+def create_user(user_details):
+    cur.execute("insert into users(full_name,email,phone_number,password)values(%s,%s,%s,%s)",user_details)
+    conn.commit()

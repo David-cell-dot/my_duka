@@ -1,1 +1,85 @@
 {% extends 'base.html' %}
+{% block title %} Home {% endblock %}
+{% block content %}
+<div>
+
+
+
+
+
+
+
+    <p>this is the home page</p>
+    <p>this product page</p>
+    <p>home page test</p>
+    <p>Another element</p>
+    <!-- Button trigger modal -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+  adding_products
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">add products</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        ...<div>
+    <form action="/add_products" method="post">
+      <div>
+         <select class="form-select" aria-label="Default select example" name="pid">
+                <option selected>select a product</option>
+                {% for products in products %}
+                <option value="{{products[0]}}">{{products[1]}}</option>
+                {% endfor %}
+              </select>
+      </div>
+        <div class="mb-3">
+            <label for="exampleInputPassword1" class="form-label">buying_price</label>
+            <input type="number" name="b_price" class="form-control" id="exampleInputPassword1">
+        </div>
+         <div class="mb-3">
+            <label for="exampleInputPassword1" class="form-label">selling_price</label>
+            <input type="number" name="s_price" class="form-control" id="exampleInputPassword1">
+      
+    </form>
+    </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary">add products</button>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    <div>
+        table id="example" class="table table-striped">
+        <thead>
+            <tr>
+                <th>product ID</th>
+                <th>product name</th>
+                <th>buying_price</th>
+                <th>selling_price</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in products_data %}
+            <tr>
+                <td> {{i[0]}}</td>
+                <td>{{i[1]}} </td>
+                <td>{{i[2]}} </td>
+                <td> {{i[3]}}</td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
